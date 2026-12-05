@@ -167,7 +167,18 @@ header, main, footer {
 </head>
 <body>
     <div class="background"></div>
-<img src="ironman.png" class="ironman-bg" alt="">
+<img src="ironman.png" class=".ironman-bg {
+  position: fixed;
+  width: 650px;
+  max-width: 90vw;
+  height: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.18;
+  z-index: -1;
+  pointer-events: none;
+}" alt="">
 <header><div><div class="brand">Project<span>Hub</span></div><div class="tag">FIRST YEAR · ELECTRONICS & COMPUTERS</div></div><div class="row" style="flex:0;align-items:center"><span id="who" class="small muted"></span><button id="logoutBtn" class="secondary hidden">Log out</button></div></header>
 <main>
 <section class="hero"><h1>Build together. Learn together.</h1><p>A shared project community for first-year students. Discover projects, register your interest, collaborate and receive certificates.</p></section>
