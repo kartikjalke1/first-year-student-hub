@@ -163,6 +163,138 @@ grid-template-columns: 1fr;
 header, main, footer {
   position: relative;
 }
+    :root {
+  --bg: #e8e8ed;
+  --panel: rgba(255,255,255,0.78);
+  --panel2: rgba(245,245,250,0.9);
+  --line: rgba(80,90,110,0.25);
+  --text: #20232c;
+  --muted: #626879;
+  --blue: #00bcd4;
+  --cyan: #00e5ff;
+}
+
+body {
+  background: radial-gradient(
+    ellipse at top,
+    #ffffff 0%,
+    #e7e5f5 55%,
+    #d5d5e5 100%
+  );
+  color: var(--text);
+}
+
+header {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero {
+  background: rgba(255,255,255,0.65);
+  border: 1px solid rgba(0,188,212,0.35);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  backdrop-filter: blur(12px);
+}
+
+.hero h1 {
+  color: #252a36;
+}
+
+.hero p,
+.muted {
+  color: #626879;
+}
+
+.card {
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(0,188,212,0.25);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+  backdrop-filter: blur(12px);
+  color: #20232c;
+}
+
+input, select, textarea {
+  background: rgba(255,255,255,0.9);
+  color: #20232c;
+  border: 1px solid #c5cbd5;
+}
+
+button {
+  cursor: pointer;
+}
+ .ironman-bg {
+  position: fixed;
+  width: 420px;
+  max-width: 35vw;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.16;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ironman-bg {
+    position: absolute;
+    width: 190px;
+    max-width: 55vw;
+    top: 75px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    opacity: 0.13;
+  }
+}  
+/* Arc Reactor Button Theme - All Buttons */
+
+button {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid #00bcd4;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #172b40, #075b70);
+  color: #ffffff;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  box-shadow: 0 0 12px rgba(0,188,212,0.3);
+  transition: all 0.35s ease;
+  cursor: pointer;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #075b70, #00a6bd);
+  border-color: #00e5ff;
+  box-shadow:
+    0 0 10px rgba(0,229,255,0.5),
+    0 0 25px rgba(0,229,255,0.35);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 18px rgba(0,229,255,0.7);
+}
+
+button:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
 </style>
 </head>
 <body>
