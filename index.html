@@ -4,366 +4,65 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ProjectHub | E&C Community</title>
 <style>
-:root{--bg:#0b1020;--panel:#121a2e;--panel2:#18233b;--line:#263552;--text:#eef3ff;--muted:#9eacc8;--blue:#6ea8fe;--cyan:#57d6d0;--green:#54d69a;--red:#ff7185;--gold:#f4c76b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#18264a 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:650;background:var(--blue);color:#081326}button.secondary{background:#263653;color:var(--text);border:1px solid #3b4e70}button.danger{background:#51283a;color:#ffdce3;border:1px solid #8b4059}button:disabled{opacity:.5;cursor:not-allowed}
-header{display:flex;align-items:center;justify-content:space-between;padding:17px max(4vw,18px);border-bottom:1px solid var(--line);background:#0b1020dd;position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
-.brand{font-size:20px;font-weight:850;letter-spacing:.2px}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:12px}
-main{max-width:1120px;margin:28px auto;padding:0 18px}.hero{padding:26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,#182747,#111a2d);margin-bottom:22px}.hero h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px}.hero p{margin:0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.card h2,.card h3{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#203454;color:#b9d5ff;font-size:12px;margin:2px}.status{color:var(--gold)}.good{color:var(--green)}.bad{color:var(--red)}
-input,select,textarea{width:100%;padding:11px 12px;margin:5px 0 12px;border-radius:10px;border:1px solid #344665;background:#0c1426;color:var(--text);outline:none}textarea{min-height:90px;resize:vertical}label{font-size:13px;color:#c4d0e6}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button.active{background:var(--cyan);color:#06201f}
+:root{--bg:#e8e9ed;--panel:rgba(255,255,255,.86);--panel2:rgba(242,245,248,.96);--line:#c9d0d8;--text:#202833;--muted:#66717e;--blue:#087f9b;--cyan:#00b9d6;--green:#16865c;--red:#b83e52;--gold:#a87916}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#fff 0%,#e9ebf0 48%,#d7dbe2 100%);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial;min-height:100vh}
+button,input,select,textarea{font:inherit}
+/* Arc Reactor-inspired animated button styling for every native button */
+button{position:relative;isolation:isolate;overflow:hidden;cursor:pointer;border:1px solid #00a9c6;border-radius:999px;padding:11px 20px;font-weight:700;letter-spacing:.15px;background:linear-gradient(115deg,#18364a,#087f9b);color:#fff;box-shadow:0 0 0 1px rgba(0,210,240,.08),0 0 12px rgba(0,174,205,.22);transition:transform .25s ease,box-shadow .35s ease,background .35s ease,border-color .35s ease}
+button::before{content:"";position:absolute;inset:-70% -30%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(81,239,255,.55),rgba(0,188,212,.12) 42%,transparent 68%);transform:scale(.15);opacity:0;transition:transform .55s cubic-bezier(.19,1,.22,1),opacity .3s ease}
+button:hover{background:linear-gradient(115deg,#07546b,#00a9c6);border-color:#00d9f5;box-shadow:0 0 10px rgba(0,210,240,.45),0 0 24px rgba(0,174,205,.28);transform:translateY(-2px)}
+button:hover::before{transform:scale(1);opacity:1}
+button:active{transform:scale(.97)}
+button.secondary{background:linear-gradient(115deg,#465462,#687783);color:#fff;border:1px solid #aebbc5}
+button.secondary:hover{background:linear-gradient(115deg,#17677b,#00a9c6);border-color:#00d9f5}
+button.danger{background:linear-gradient(115deg,#713443,#a94355);color:#fff;border:1px solid #d47a88}
+button.danger:hover{background:linear-gradient(115deg,#922e48,#d34e67);border-color:#f29aaa;box-shadow:0 0 18px rgba(211,78,103,.35)}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:17px max(4vw,18px);border-bottom:1px solid rgba(117,137,153,.35);background:rgba(255,255,255,.82);position:sticky;top:0;z-index:2;backdrop-filter:blur(14px);box-shadow:0 4px 18px rgba(31,48,62,.06)}
+.brand{font-size:20px;font-weight:850;letter-spacing:.2px}.brand span{color:#008da8}.tag{color:var(--muted);font-size:12px}
+main{max-width:1120px;margin:28px auto;padding:0 18px}
+.hero{padding:26px;border:1px solid rgba(0,174,205,.28);border-radius:20px;background:linear-gradient(120deg,rgba(255,255,255,.92),rgba(224,239,243,.88));margin-bottom:22px;box-shadow:0 10px 28px rgba(32,55,70,.08)}
+.hero h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px;color:#243440}.hero p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid rgba(111,135,151,.28);border-radius:16px;padding:18px;box-shadow:0 8px 24px rgba(31,48,62,.07);backdrop-filter:blur(10px)}
+.card h2,.card h3{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#dceef2;color:#176579;font-size:12px;margin:2px}.status{color:var(--gold)}.good{color:var(--green)}.bad{color:var(--red)}
+input,select,textarea{width:100%;padding:11px 12px;margin:5px 0 12px;border-radius:10px;border:1px solid #c4cdd5;background:rgba(255,255,255,.94);color:#202833;outline:none;box-shadow:inset 0 1px 2px rgba(20,40,55,.04)}
+input:focus,select:focus,textarea:focus{border-color:#00a9c6;box-shadow:0 0 0 3px rgba(0,188,212,.13)}textarea{min-height:90px;resize:vertical}label{font-size:13px;color:#465461}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button.active{background:linear-gradient(115deg,#087f9b,#00b9d6);color:#fff;border-color:#00d9f5;box-shadow:0 0 16px rgba(0,188,212,.3)}
 .project{display:flex;flex-direction:column;gap:10px}.project h3{margin:0}.project p{margin:0;color:var(--muted);white-space:pre-wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.actions button{flex:1}
-.hidden{display:none!important}.notice{padding:11px 14px;border-radius:10px;background:#172944;border:1px solid #31496d;margin:12px 0}.error{background:#3a1d2a;border-color:#71374b;color:#ffdce3}.success{background:#12352f;border-color:#246b5c;color:#c9fff0}
+.hidden{display:none!important}.notice{padding:11px 14px;border-radius:10px;background:#e2f1f4;border:1px solid #b8dce3;margin:12px 0;color:#245466}.error{background:#f8e8eb;border-color:#e4b8c1;color:#8d2f43}.success{background:#e4f4ec;border-color:#b8dfca;color:#176345}
 .list{display:grid;gap:10px}.listitem{padding:12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:12px}
-@media(max-width:600px){header{padding:13px}.hero{padding:19px}main{margin:18px auto}.row{display:block}}
-input[type=checkbox]{width:auto;margin:0 8px 0 0}.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:5;padding:16px}.modal .card{max-width:520px;width:100%;max-height:85vh;overflow:auto}
-#chatBox{height:280px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-bottom:10px}.msgrow{max-width:80%;align-self:flex-start}.msgrow.me{align-self:flex-end;text-align:right}.bubble{display:inline-block;padding:8px 12px;border-radius:12px;background:#203454;white-space:pre-wrap;word-break:break-word;text-align:left}.msgrow.me .bubble{background:var(--cyan);color:#06201f}
-/* From Uiverse.io by D3OXY - https://uiverse.io/D3OXY/short-panther-37 /
-/ MIT License, Copyright (c) https://uiverse.io/andrew-demchenk0/little-treefrog-9, D3OXY (Ishan) */
-
-.auth-grid {
-display: grid;
-grid-template-columns: repeat(2, minmax(0, 1fr));
-gap: 25px;
-align-items: start;
-}
-
-.auth-form {
---background: #d3d3d3;
---input-focus: #2d8cf0;
---font-color: #323232;
---font-color-sub: #666;
---bg-color: #fff;
---main-color: #323232;
-
-padding: 24px;
-background: var(--background);
-display: flex;
-flex-direction: column;
-align-items: stretch;
-justify-content: center;
-gap: 13px;
-border-radius: 5px;
-border: 2px solid var(--main-color);
-box-shadow: 4px 4px var(--main-color);
-}
-
-.auth-form h2 {
-color: var(--font-color);
-font-size: 22px;
-margin: 0;
-}
-
-.auth-form > p {
-color: var(--font-color-sub);
-font-size: 15px;
-margin: 0 0 8px;
-}
-
-.auth-form label {
-color: var(--font-color);
-font-weight: 600;
-}
-
-.auth-form input,
-.auth-form select {
-width: 100%;
-height: 42px;
-margin: 0 0 8px;
-border-radius: 5px;
-border: 2px solid var(--main-color);
-background: var(--bg-color);
-box-shadow: 4px 4px var(--main-color);
-color: var(--font-color);
-font-size: 15px;
-font-weight: 600;
-padding: 5px 10px;
-outline: none;
-}
-
-.auth-form input:focus,
-.auth-form select:focus {
-border-color: var(--input-focus);
-}
-
-.auth-form .auth-button {
-width: 100%;
-min-height: 42px;
-border-radius: 5px;
-border: 2px solid var(--main-color);
-background: var(--bg-color);
-box-shadow: 4px 4px var(--main-color);
-color: var(--font-color);
-font-size: 16px;
-font-weight: 600;
-cursor: pointer;
-position: relative;
-overflow: hidden;
-z-index: 1;
-transition: all 250ms;
-}
-
-.auth-form .auth-button::before {
-content: "";
-position: absolute;
-inset: 0;
-width: 0;
-background: #212121;
-z-index: -1;
-transition: all 250ms;
-}
-
-.auth-form .auth-button:hover {
-color: #e8e8e8;
-}
-
-.auth-form .auth-button:hover::before {
-width: 100%;
-}
-
-@media(max-width:700px) {
-.auth-grid {
-grid-template-columns: 1fr;
-}
-}
-    body {
-  background: transparent;
-  position: relative;
-  isolation: isolate;
-  color: #323232;
-}
-
-.background {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(
-    125% 125% at 50% 10%,
-    #fff 40%,
-    #63e 100%
-  );
-  z-index: -2;
-  pointer-events: none;
-}
-
-.ironman-bg {
-  position: fixed;
-  width: 340px;
-  max-width: 35vw;
-  right: 20px;
-  bottom: 0;
-  opacity: 0.13;
-  z-index: -1;
-  pointer-events: none;
-}
-
-header, main, footer {
-  position: relative;
-}
-    :root {
-  --bg: #e8e8ed;
-  --panel: rgba(255,255,255,0.78);
-  --panel2: rgba(245,245,250,0.9);
-  --line: rgba(80,90,110,0.25);
-  --text: #20232c;
-  --muted: #626879;
-  --blue: #00bcd4;
-  --cyan: #00e5ff;
-}
-
-body {
-  background: radial-gradient(
-    ellipse at top,
-    #ffffff 0%,
-    #e7e5f5 55%,
-    #d5d5e5 100%
-  );
-  color: var(--text);
-}
-
-header {
-  background: rgba(255,255,255,0.75);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-}
-
-.hero {
-  background: rgba(255,255,255,0.65);
-  border: 1px solid rgba(0,188,212,0.35);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-  backdrop-filter: blur(12px);
-}
-
-.hero h1 {
-  color: #252a36;
-}
-
-.hero p,
-.muted {
-  color: #626879;
-}
-
-.card {
-  background: rgba(255,255,255,0.8);
-  border: 1px solid rgba(0,188,212,0.25);
-  box-shadow: 0 8px 28px rgba(0,0,0,0.08);
-  backdrop-filter: blur(12px);
-  color: #20232c;
-}
-
-input, select, textarea {
-  background: rgba(255,255,255,0.9);
-  color: #20232c;
-  border: 1px solid #c5cbd5;
-}
-
-button {
-  cursor: pointer;
-}
- .ironman-bg {
-  position: fixed;
-  width: 420px;
-  max-width: 35vw;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: 0.16;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-  .ironman-bg {
-    position: absolute;
-    width: 190px;
-    max-width: 55vw;
-    top: 75px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    opacity: 0.13;
-  }
-}  
-/* Arc Reactor Button Theme - All Buttons */
-
-button {
-  position: relative;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 48px;
-  padding: 12px 24px;
-  border: 1px solid #00bcd4;
-  border-radius: 30px;
-  background: linear-gradient(90deg, #172b40, #075b70);
-  color: #ffffff;
-  font-family: "Segoe UI", sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
-  box-shadow: 0 0 12px rgba(0,188,212,0.3);
-  transition: all 0.35s ease;
-  cursor: pointer;
-}
-
-button:hover {
-  background: linear-gradient(90deg, #075b70, #00a6bd);
-  border-color: #00e5ff;
-  box-shadow:
-    0 0 10px rgba(0,229,255,0.5),
-    0 0 25px rgba(0,229,255,0.35);
-  transform: translateY(-2px);
-}
-
-button:active {
-  transform: scale(0.96);
-  box-shadow: 0 0 18px rgba(0,229,255,0.7);
-}
-
-button:focus-visible {
-  outline: 2px solid #00e5ff;
-  outline-offset: 3px;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
+@media(max-width:600px){header{padding:13px}.hero{padding:19px}main{margin:18px auto}.row{display:block}.tabs button{margin:2px 0}}
+input[type=checkbox]{width:auto;margin:0 8px 0 0}.modal{position:fixed;inset:0;background:rgba(20,30,40,.48);display:flex;align-items:center;justify-content:center;z-index:5;padding:16px}.modal .card{max-width:520px;width:100%;max-height:85vh;overflow:auto}
+#chatBox{height:280px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-bottom:10px}.msgrow{max-width:80%;align-self:flex-start}.msgrow.me{align-self:flex-end;text-align:right}.bubble{display:inline-block;padding:8px 12px;border-radius:12px;background:#d9edf1;white-space:pre-wrap;word-break:break-word;text-align:left;color:#24404b}.msgrow.me .bubble{background:#087f9b;color:#fff}
+#welcomeBanner{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:14px 18px;border:1px solid rgba(0,174,205,.3);border-radius:15px;background:linear-gradient(110deg,rgba(255,255,255,.95),rgba(221,243,247,.9));box-shadow:0 0 18px rgba(0,188,212,.1)}
+#welcomeBanner .reactor{width:34px;height:34px;flex:0 0 34px;border:3px solid #00a9c6;border-radius:50%;box-shadow:0 0 8px #00c8e5,inset 0 0 8px #00c8e5;position:relative}
+#welcomeBanner .reactor:after{content:"";position:absolute;inset:7px;border-radius:50%;background:#00c8e5;box-shadow:0 0 12px #00c8e5;animation:reactorPulse 1.8s ease-in-out infinite}
+@keyframes reactorPulse{50%{opacity:.45;transform:scale(.78)}}
 </style>
 </head>
 <body>
-    <div class="background"></div>
-<img src="ironman.png" class=".ironman-bg {
-  position: fixed;
-  width: 650px;
-  max-width: 90vw;
-  height: auto;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0.18;
-  z-index: -1;
-  pointer-events: none;
-}" alt="">
 <header><div><div class="brand">Project<span>Hub</span></div><div class="tag">FIRST YEAR · ELECTRONICS & COMPUTERS</div></div><div class="row" style="flex:0;align-items:center"><span id="who" class="small muted"></span><button id="logoutBtn" class="secondary hidden">Log out</button></div></header>
 <main>
 <section class="hero"><h1>Build together. Learn together.</h1><p>A shared project community for first-year students. Discover projects, register your interest, collaborate and receive certificates.</p></section>
 <div id="message" class="notice hidden"></div>
-<section id="authView" class="auth-grid">  <!-- LOGIN FORM -->  <div class="auth-form">
-    <h2>Welcome Back</h2>
-    <p>Sign in with your username and password.</p><label>Username</label>
-<input id="loginUser"
-       autocomplete="username"
-       placeholder="Enter your username">
-
-<label>Password</label>
-<input id="loginPass"
-       type="password"
-       autocomplete="current-password"
-       placeholder="Enter your password">
-
-<button id="loginBtn" class="auth-button">
-  Log in
-</button>
-
-  </div>  <!-- SIGNUP FORM -->  <div class="auth-form">
-    <h2>Request Student Access</h2>
-    <p>Create an account. The administrator must approve it before you can access projects.</p><label>Your Name</label>
-<input id="regName"
-       placeholder="Enter your full name">
-
-<label>Choose Username</label>
-<input id="regUser"
-       autocomplete="username"
-       placeholder="Choose a username">
-
-<label>Create Password</label>
-<input id="regPass"
-       type="password"
-       autocomplete="new-password"
-       placeholder="At least 6 characters">
-
-<label>Branch</label>
-<select id="regBranch">
-  <option>Electronics & Computers</option>
-  <option>Computer</option>
-  <option>Electronics</option>
-  <option>Other</option>
-</select>
-
-<button id="registerBtn" class="auth-button">
-  Send Approval Request
-</button>
-
-  </div></section>
+<section id="authView" class="grid">
+ <div class="card"><h2>Welcome back</h2><p class="muted small">Sign in with your username and password.</p>
+ <label>Username</label><input id="loginUser" autocomplete="username" placeholder="e.g. kartik123">
+ <label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Password">
+ <button id="loginBtn" style="width:100%">Log in</button></div>
+ <div class="card"><h2>Request student access</h2><p class="muted small">Create an account. The administrator must approve it before you can access projects.</p>
+ <label>Your name</label><input id="regName" placeholder="Full name">
+ <label>Choose username</label><input id="regUser" autocomplete="username" placeholder="Unique username">
+ <label>Create password</label><input id="regPass" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+ <label>Branch</label><select id="regBranch"><option>Electronics & Computers</option><option>Computer</option><option>Electronics</option><option>Other</option></select>
+ <button id="registerBtn" style="width:100%">Send approval request</button></div>
+</section>
 <section id="pendingView" class="card hidden"><h2>Approval pending</h2><p>Your account request has been sent to the administrator. You can log in after approval.</p></section>
 <section id="appView" class="hidden">
+ <div id="welcomeBanner"><span class="reactor" aria-hidden="true"></span><div><strong id="welcomeText">Welcome!</strong><div class="small muted">Your ProjectHub workspace is ready.</div></div></div>
  <div class="row"><div><h2 style="margin:0">Project board</h2><div class="muted small">Live updates from the shared cloud database</div></div><div id="adminBadge" class="pill hidden">ADMIN</div></div>
  <div class="tabs" id="tabs">
  <button class="active" data-tab="projectsTab">Projects</button>
@@ -414,7 +113,7 @@ $("registerBtn").onclick=async()=>{try{clearMsg();const name=$("regName").value.
 $("loginBtn").onclick=async()=>{try{clearMsg();const u=$("loginUser").value.trim(),p=$("loginPass").value;if(!u||!p)throw Error("Enter your username and password.");await signInWithEmailAndPassword(auth,usernameEmail(u),p);}catch(e){msg("Login failed: "+e.message,"error");}};
 $("logoutBtn").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,async user=>{leaveCall();currentUser=user;show("logoutBtn",!!user);show("authView",!user);show("pendingView",false);show("appView",false);show("groupTabBtn",false);$("who").textContent="";[unsubProjects,unsubUsers,unsubResponses,unsubCertificates,unsubGroups,unsubGResp].forEach(u=>u&&u());unsubProjects=unsubUsers=unsubResponses=unsubCertificates=unsubGroups=unsubGResp=null;watchPresence(null);myChoices={};usersCache=[];groups=[];openGid=null;admin=false;if(!user)return;
-try{const snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists()){msg("Your profile was not found. Contact the administrator.","error");return;}profile=snap.data();$("who").textContent=profile.name||profile.username||user.email;if(profile.status==="removed"){msg("Your account access has been removed. Contact the administrator.","error");await signOut(auth);return;}const isAdmin=user.uid===ADMIN_UID||profile.role==="admin";if(profile.status!=="approved"&&!isAdmin){show("pendingView");return;}admin=isAdmin;show("appView");show("adminBadge",isAdmin);show("adminTabBtn",isAdmin);show("myProjectsTabBtn",!isAdmin);show("profileTabBtn",!isAdmin);setTab("projectsTab");
+try{const snap=await getDoc(doc(db,"users",user.uid));if(!snap.exists()){msg("Your profile was not found. Contact the administrator.","error");return;}profile=snap.data();const displayName=profile.name||profile.username||user.email;$("who").textContent="Welcome, "+displayName;$("welcomeText").textContent="Welcome, "+displayName+"!";if(profile.status==="removed"){msg("Your account access has been removed. Contact the administrator.","error");await signOut(auth);return;}const isAdmin=user.uid===ADMIN_UID||profile.role==="admin";if(profile.status!=="approved"&&!isAdmin){show("pendingView");return;}admin=isAdmin;show("appView");show("adminBadge",isAdmin);show("adminTabBtn",isAdmin);show("myProjectsTabBtn",!isAdmin);show("profileTabBtn",!isAdmin);setTab("projectsTab");
 const q=query(collection(db,"projects"),orderBy("createdAt","desc"));unsubProjects=onSnapshot(q,s=>{projects=s.docs.map(d=>({id:d.id,...d.data()}));renderProjects();if(activeTab==="communityTab")renderCommunity();if(isAdmin)renderAdmin();},e=>msg(e.message,"error"));
 unsubUsers=onSnapshot(isAdmin?query(collection(db,"users"),orderBy("createdAt","desc")):query(collection(db,"users"),where("status","==","approved")),s=>{usersCache=s.docs.map(d=>({id:d.id,...d.data()}));renderAdminUsers();if(activeTab==="communityTab")renderCommunity();renderGroupRoom();renderGroupAdmin();},e=>msg(e.message,"error"));
 unsubGroups=onSnapshot(isAdmin?collection(db,"groups"):query(collection(db,"groups"),where("members","array-contains",user.uid)),s=>{groups=s.docs.map(d=>({id:d.id,...d.data()}));show("groupTabBtn",isAdmin||groups.length>0);if(!isAdmin&&!groups.length&&activeTab==="groupTab")setTab("projectsTab");if(openGid&&!groups.some(g=>g.id===openGid)){if(call&&call.gid===openGid)leaveCall();openGid=null;}if(!openGid&&!isAdmin&&groups.length)openGid=groups[0].id;watchPresence(openGid);renderGroupTab();renderGroupAdmin();},e=>msg(e.message,"error"));
@@ -437,7 +136,7 @@ async function setInterest(pid,value){try{const p=projects.find(x=>x.id===pid);i
 
 async function renderMyProjects(){const root=$("myProjects");root.innerHTML="Loading…";try{const results=[];for(const p of projects){const s=await getDoc(doc(db,"projects",p.id,"responses",currentUser.uid));if(s.exists()&&s.data().choice==="interested")results.push(p);}root.innerHTML=results.map(p=>`<div class="listitem"><div><b>${safe(p.title)}</b><div class="small muted">${safe(p.category)}</div></div><span class="pill">Interested</span></div>`).join("")||"You have not marked any project as interested yet.";}catch(e){root.textContent=e.message;}}
 function fillProfile(){$("profileName").value=profile.name||"";$("profileBranch").value=profile.branch||"Electronics & Computers";}
-$("saveProfileBtn").onclick=async()=>{try{const name=$("profileName").value.trim();if(!name)throw Error("Name cannot be empty.");await updateDoc(doc(db,"users",currentUser.uid),{name,branch:$("profileBranch").value});profile.name=name;profile.branch=$("profileBranch").value;$("who").textContent=name;msg("Profile updated.","success");}catch(e){msg(e.message,"error");}};
+$("saveProfileBtn").onclick=async()=>{try{const name=$("profileName").value.trim();if(!name)throw Error("Name cannot be empty.");await updateDoc(doc(db,"users",currentUser.uid),{name,branch:$("profileBranch").value});profile.name=name;profile.branch=$("profileBranch").value;$("who").textContent="Welcome, "+name;$("welcomeText").textContent="Welcome, "+name+"!";msg("Profile updated.","success");}catch(e){msg(e.message,"error");}};
 function listenCertificates(){if(unsubCertificates)unsubCertificates();unsubCertificates=onSnapshot(collection(db,"users",currentUser.uid,"certificates"),s=>{$("myCertificates").innerHTML=s.docs.map(d=>{const c=d.data();return `<div class="listitem"><b>${safe(c.projectTitle||"Project certificate")}</b><a href="${safe(c.url)}" target="_blank" rel="noopener">Open certificate</a></div>`}).join("")||"No certificates yet.";},e=>{$("myCertificates").textContent=e.message;});}
 function renderAdminUsers(){if(!admin)return;const us=usersCache.filter(u=>u.role!=="admin"&&u.id!==ADMIN_UID);$("pendingUsers").innerHTML=us.filter(u=>u.status==="pending").map(u=>`<div class="listitem"><div><b>${safe(u.name)}</b><div class="small muted">${safe(u.username)} · ${safe(u.branch)}</div></div><button data-approve="${u.id}">Approve</button></div>`).join("")||"No pending requests.";$("allUsers").innerHTML=us.map(u=>`<div class="listitem"><div><b>${safe(u.name)}</b><div class="small muted">${safe(u.username)} · ${safe(u.status)}</div></div>${u.status==="removed"?`<button data-restore="${u.id}">Restore access</button>`:`<button class="danger" data-remove="${u.id}">Remove access</button>`}</div>`).join("")||"No students.";}
 function keepSel(id,html){const el=$(id),v=el.value;el.innerHTML=html;el.value=v;}
