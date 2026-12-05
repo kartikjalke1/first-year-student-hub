@@ -20,6 +20,114 @@ footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:12px}
 @media(max-width:600px){header{padding:13px}.hero{padding:19px}main{margin:18px auto}.row{display:block}}
 input[type=checkbox]{width:auto;margin:0 8px 0 0}.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:5;padding:16px}.modal .card{max-width:520px;width:100%;max-height:85vh;overflow:auto}
 #chatBox{height:280px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-bottom:10px}.msgrow{max-width:80%;align-self:flex-start}.msgrow.me{align-self:flex-end;text-align:right}.bubble{display:inline-block;padding:8px 12px;border-radius:12px;background:#203454;white-space:pre-wrap;word-break:break-word;text-align:left}.msgrow.me .bubble{background:var(--cyan);color:#06201f}
+/* From Uiverse.io by D3OXY - https://uiverse.io/D3OXY/short-panther-37 /
+/ MIT License, Copyright (c) https://uiverse.io/andrew-demchenk0/little-treefrog-9, D3OXY (Ishan) */
+
+.auth-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 25px;
+align-items: start;
+}
+
+.auth-form {
+--background: #d3d3d3;
+--input-focus: #2d8cf0;
+--font-color: #323232;
+--font-color-sub: #666;
+--bg-color: #fff;
+--main-color: #323232;
+
+padding: 24px;
+background: var(--background);
+display: flex;
+flex-direction: column;
+align-items: stretch;
+justify-content: center;
+gap: 13px;
+border-radius: 5px;
+border: 2px solid var(--main-color);
+box-shadow: 4px 4px var(--main-color);
+}
+
+.auth-form h2 {
+color: var(--font-color);
+font-size: 22px;
+margin: 0;
+}
+
+.auth-form > p {
+color: var(--font-color-sub);
+font-size: 15px;
+margin: 0 0 8px;
+}
+
+.auth-form label {
+color: var(--font-color);
+font-weight: 600;
+}
+
+.auth-form input,
+.auth-form select {
+width: 100%;
+height: 42px;
+margin: 0 0 8px;
+border-radius: 5px;
+border: 2px solid var(--main-color);
+background: var(--bg-color);
+box-shadow: 4px 4px var(--main-color);
+color: var(--font-color);
+font-size: 15px;
+font-weight: 600;
+padding: 5px 10px;
+outline: none;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+border-color: var(--input-focus);
+}
+
+.auth-form .auth-button {
+width: 100%;
+min-height: 42px;
+border-radius: 5px;
+border: 2px solid var(--main-color);
+background: var(--bg-color);
+box-shadow: 4px 4px var(--main-color);
+color: var(--font-color);
+font-size: 16px;
+font-weight: 600;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+z-index: 1;
+transition: all 250ms;
+}
+
+.auth-form .auth-button::before {
+content: "";
+position: absolute;
+inset: 0;
+width: 0;
+background: #212121;
+z-index: -1;
+transition: all 250ms;
+}
+
+.auth-form .auth-button:hover {
+color: #e8e8e8;
+}
+
+.auth-form .auth-button:hover::before {
+width: 100%;
+}
+
+@media(max-width:700px) {
+.auth-grid {
+grid-template-columns: 1fr;
+}
+}
 </style>
 </head>
 <body>
@@ -27,18 +135,53 @@ input[type=checkbox]{width:auto;margin:0 8px 0 0}.modal{position:fixed;inset:0;b
 <main>
 <section class="hero"><h1>Build together. Learn together.</h1><p>A shared project community for first-year students. Discover projects, register your interest, collaborate and receive certificates.</p></section>
 <div id="message" class="notice hidden"></div>
-<section id="authView" class="grid">
- <div class="card"><h2>Welcome back</h2><p class="muted small">Sign in with your username and password.</p>
- <label>Username</label><input id="loginUser" autocomplete="username" placeholder="e.g. kartik123">
- <label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Password">
- <button id="loginBtn" style="width:100%">Log in</button></div>
- <div class="card"><h2>Request student access</h2><p class="muted small">Create an account. The administrator must approve it before you can access projects.</p>
- <label>Your name</label><input id="regName" placeholder="Full name">
- <label>Choose username</label><input id="regUser" autocomplete="username" placeholder="Unique username">
- <label>Create password</label><input id="regPass" type="password" autocomplete="new-password" placeholder="At least 6 characters">
- <label>Branch</label><select id="regBranch"><option>Electronics & Computers</option><option>Computer</option><option>Electronics</option><option>Other</option></select>
- <button id="registerBtn" style="width:100%">Send approval request</button></div>
-</section>
+<section id="authView" class="auth-grid">  <!-- LOGIN FORM -->  <div class="auth-form">
+    <h2>Welcome Back</h2>
+    <p>Sign in with your username and password.</p><label>Username</label>
+<input id="loginUser"
+       autocomplete="username"
+       placeholder="Enter your username">
+
+<label>Password</label>
+<input id="loginPass"
+       type="password"
+       autocomplete="current-password"
+       placeholder="Enter your password">
+
+<button id="loginBtn" class="auth-button">
+  Log in
+</button>
+
+  </div>  <!-- SIGNUP FORM -->  <div class="auth-form">
+    <h2>Request Student Access</h2>
+    <p>Create an account. The administrator must approve it before you can access projects.</p><label>Your Name</label>
+<input id="regName"
+       placeholder="Enter your full name">
+
+<label>Choose Username</label>
+<input id="regUser"
+       autocomplete="username"
+       placeholder="Choose a username">
+
+<label>Create Password</label>
+<input id="regPass"
+       type="password"
+       autocomplete="new-password"
+       placeholder="At least 6 characters">
+
+<label>Branch</label>
+<select id="regBranch">
+  <option>Electronics & Computers</option>
+  <option>Computer</option>
+  <option>Electronics</option>
+  <option>Other</option>
+</select>
+
+<button id="registerBtn" class="auth-button">
+  Send Approval Request
+</button>
+
+  </div></section>
 <section id="pendingView" class="card hidden"><h2>Approval pending</h2><p>Your account request has been sent to the administrator. You can log in after approval.</p></section>
 <section id="appView" class="hidden">
  <div class="row"><div><h2 style="margin:0">Project board</h2><div class="muted small">Live updates from the shared cloud database</div></div><div id="adminBadge" class="pill hidden">ADMIN</div></div>
