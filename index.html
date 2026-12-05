@@ -128,9 +128,46 @@ width: 100%;
 grid-template-columns: 1fr;
 }
 }
+    body {
+  background: transparent;
+  position: relative;
+  isolation: isolate;
+  color: #323232;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    125% 125% at 50% 10%,
+    #fff 40%,
+    #63e 100%
+  );
+  z-index: -2;
+  pointer-events: none;
+}
+
+.ironman-bg {
+  position: fixed;
+  width: 340px;
+  max-width: 35vw;
+  right: 20px;
+  bottom: 0;
+  opacity: 0.13;
+  z-index: -1;
+  pointer-events: none;
+}
+
+header, main, footer {
+  position: relative;
+}
 </style>
 </head>
 <body>
+    <div class="background"></div>
+<img src="ironman.png" class="ironman-bg" alt="">
 <header><div><div class="brand">Project<span>Hub</span></div><div class="tag">FIRST YEAR · ELECTRONICS & COMPUTERS</div></div><div class="row" style="flex:0;align-items:center"><span id="who" class="small muted"></span><button id="logoutBtn" class="secondary hidden">Log out</button></div></header>
 <main>
 <section class="hero"><h1>Build together. Learn together.</h1><p>A shared project community for first-year students. Discover projects, register your interest, collaborate and receive certificates.</p></section>
